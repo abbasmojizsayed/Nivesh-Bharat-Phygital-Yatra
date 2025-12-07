@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8"/>
+    <meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+    <title>The Local Investor</title>
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script src="https://cdn.jsdelivr.net/npm/apexcharts"></script>
+    <link href="https://fonts.googleapis.com" rel="preconnect"/>
+    <link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+    <link href="https://fonts.googleapis.com/css2?family=Public+Sans:wght@400;500;700;900&amp;display=swap" rel="stylesheet"/>
+    <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+    <script>
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    colors: {
+                        "primary": "#37ec13",
+                        "primary-dark": "#2ec70f",
+                        "secondary": "#FF9933",
+                        "background-light": "#f6f8f6",
+                        "background-dark": "#132210",
+                    },
+                    fontFamily: {
+                        "display": ["Public Sans", "sans-serif"],
+                        "sans": ["Public Sans", "sans-serif"]
+                    },
+                    borderRadius: {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            font-family: 'Public Sans', sans-serif;
+        }
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        
+        /* ApexCharts Dark Mode Overrides */
+        .apexcharts-tooltip {
+            background: #f3f3f3;
+            color: #333;
+            border: 1px solid #ccc;
+        }
+        html.dark .apexcharts-tooltip {
+            background: #27272a !important;
+            color: #fff !important;
+            border: 1px solid #444 !important;
+        }
+        html.dark .apexcharts-xcrosshairs, html.dark .apexcharts-ycrosshairs {
+            stroke: #777 !important;
+        }
+        html.dark .apexcharts-xaxis-label, html.dark .apexcharts-yaxis-label {
+            fill: #9ca3af !important;
+        }
+        html.dark .apexcharts-legend-text {
+            color: #9ca3af !important;
+        }
+
+        /* Marquee Animation */
+        @keyframes marquee {
+          0% {
+            transform: translateX(0%);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+        .animate-marquee {
+          animation: marquee 30s linear infinite;
+        }
+        .animate-marquee:hover {
+          animation-play-state: paused;
+        }
+        .animate-marquee > div {
+          flex-shrink: 0;
+        }
+        .animate-marquee:before,
+        .animate-marquee:after {
+            content: '';
+            position: absolute;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            pointer-events: none;
+        }
+        .animate-marquee:before {
+            left: 0;
+            background: linear-gradient(to right, #f6f8f6 0%, transparent 10%);
+        }
+        .animate-marquee:after {
+            right: 0;
+            background: linear-gradient(to left, #f6f8f6 0%, transparent 10%);
+        }
+        html.dark .animate-marquee:before {
+            background: linear-gradient(to right, #132210 0%, transparent 10%);
+        }
+        html.dark .animate-marquee:after {
+            background: linear-gradient(to left, #132210 0%, transparent 10%);
+        }
+    </style>
+<script type="importmap">
+{
+  "imports": {
+    "react/": "https://aistudiocdn.com/react@^19.2.1/",
+    "react": "https://aistudiocdn.com/react@^19.2.1",
+    "react-router-dom": "https://aistudiocdn.com/react-router-dom@^7.10.1",
+    "react-dom/": "https://aistudiocdn.com/react-dom@^19.2.1/",
+    "lucide-react": "https://aistudiocdn.com/lucide-react@^0.556.0",
+    "recharts": "https://aistudiocdn.com/recharts@^3.5.1"
+  }
+}
+</script>
+<link rel="stylesheet" href="index.css">
+</head>
+<body class="bg-background-light dark:bg-background-dark text-[#101b0d] dark:text-background-light">
+    <div id="root"></div>
+<script type="module" src="/index.tsx"></script>
+</body>
+</html>
